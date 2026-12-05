@@ -16,7 +16,7 @@ Add-Type -Namespace TA -Name Native -MemberDefinition @'
 
 # ---- Nur einmal starten ------------------------------------------------
 $createdNew = $false
-$script:mutex = New-Object System.Threading.Mutex($true, 'Local\TagesAufgaben_EinzelInstanz', [ref]$createdNew)
+$script:mutex = [System.Threading.Mutex]::new($true, 'Local\TagesAufgaben_EinzelInstanz', [ref]$createdNew)
 if (-not $createdNew) {
     [System.Windows.Forms.MessageBox]::Show(
         "TagesAufgaben läuft bereits.`nKlicke unten rechts in der Taskleiste auf das runde Symbol.",
@@ -58,9 +58,7 @@ function Load-Tasks {
 
 function Save-Tasks {
     $json = ConvertTo-Json -InputObject @($script:tasks.ToArray()) -Depth 4
-    $tmp = "$dataFile.tmp"
-    [System.IO.File]::WriteAllText($tmp, $json, $utf8)
-    Move-Item -Path $tmp -Destination $dataFile -Force
+    [System.IO.File]::WriteAllText($dataFile, $json, $utf8)
 }
 
 function Load-Settings {
@@ -174,15 +172,15 @@ function Queue-Refresh { $script:refreshTimer.Stop(); $script:refreshTimer.Start
 
 # ---- Aktionen ------------------------------------------------------------
 function Add-Task {
-    $text = $script:input.Text.Trim()
+    $text = $script:txtInput.Text.Trim()
     if (-not $text) { return }
     [void]$script:tasks.Add([pscustomobject]@{
         Text = $text; Erstellt = (Today); Erledigt = $false; ErledigtAm = $null
     })
     Save-Tasks
-    $script:input.Clear()
+    $script:txtInput.Clear()
     Refresh-List
-    $script:input.Focus() | Out-Null
+    $script:txtInput.Focus() | Out-Null
 }
 
 function Get-SelectedTask {
@@ -253,12 +251,12 @@ function Show-Window {
     $f.Show()
     if ($f.WindowState -eq 'Minimized') { $f.WindowState = 'Normal' }
     $f.Activate()
-    $script:input.Focus() | Out-Null
+    $script:txtInput.Focus() | Out-Null
 }
 
 function Toggle-Window {
     $f = $script:form
-    if ($f.Visible -and $f.WindowState -ne 'Minimized' -and $f.ContainsFocus) { $f.Hide() }
+    if ($f.Visible -and $f.WindowState -ne 'Minimized') { $f.Hide() }
     else { Show-Window }
 }
 
@@ -339,11 +337,11 @@ $inputPanel.Dock = 'Top'; $inputPanel.Height = 40
 $inputPanel.Padding = New-Object System.Windows.Forms.Padding(8, 6, 8, 6)
 $form.Controls.Add($inputPanel)
 
-$input = New-Object System.Windows.Forms.TextBox
-$script:input = $input
-$input.Dock = 'Fill'
-$input.Font = New-Object System.Drawing.Font('Segoe UI', 11)
-$inputPanel.Controls.Add($input)
+$txtInput = New-Object System.Windows.Forms.TextBox
+$script:txtInput = $txtInput
+$txtInput.Dock = 'Fill'
+$txtInput.Font = New-Object System.Drawing.Font('Segoe UI', 11)
+$inputPanel.Controls.Add($txtInput)
 
 $btnAdd = New-Object System.Windows.Forms.Button
 $btnAdd.Text = '+ Neu'; $btnAdd.Dock = 'Right'; $btnAdd.Width = 70
@@ -456,8 +454,8 @@ $form.Add_FormClosing({
 
 $form.Add_Shown({
     # Platzhaltertext im Eingabefeld
-    [void][TA.Native]::SendMessage($script:input.Handle, 0x1501, [IntPtr]1, 'Neue Aufgabe eingeben + Enter')
-    $script:input.Focus() | Out-Null
+    [void][TA.Native]::SendMessage($script:txtInput.Handle, 0x1501, [IntPtr]1, 'Neue Aufgabe eingeben + Enter')
+    $script:txtInput.Focus() | Out-Null
 })
 
 # ---- Start ---------------------------------------------------------------
