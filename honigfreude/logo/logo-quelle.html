@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fraunces;src:url(fraunces-latin-700-normal.woff2)}
+@font-face{font-family:Figtree;src:url(figtree-latin-600-normal.woff2)}
+html,body{margin:0}
+.c{width:1600px;height:1600px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg)}
+.word{font-family:Fraunces;font-size:200px;letter-spacing:-3px;color:var(--ink);line-height:1;margin-top:40px}
+.tag{font-family:Figtree;font-size:42px;letter-spacing:16px;color:var(--gold);margin-top:44px;display:flex;align-items:center;gap:28px}
+.hex{width:22px;height:25px;background:var(--gold);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+</style></head><body>
+<div class="c" id="c"></div>
+<script>
+const mode=location.hash.slice(1)||'hell';
+const P={hell:{bg:'#FBF4E6',ink:'#3B2614',gold:'#C9861A',face:'#3B2614'},
+dunkel:{bg:'#2E2116',ink:'#FBF4E6',gold:'#F2B33D',face:'#3B2614'},
+icon:{bg:'#FBF4E6',ink:'#3B2614',gold:'#C9861A',face:'#3B2614'}}[mode];
+for(const k in P)document.documentElement.style.setProperty('--'+k,P[k]);
+const s=mode==='icon'?1.55:1;
+const svg=`<svg width="${620*s}" height="${780*s}" viewBox="0 -80 620 780">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFD978"/><stop offset=".55" stop-color="#F2B33D"/><stop offset="1" stop-color="#D98E1F"/></linearGradient>
+</defs>
+<!-- Flugbahn -->
+<path d="M120 300 C 40 200, 120 90, 230 120" fill="none" stroke="${P.gold}" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22"/>
+<!-- Tropfen -->
+<path d="M310 95 C 310 95 120 330 120 465 A190 190 0 0 0 500 465 C 500 330 310 95 310 95 Z" fill="url(#g)" stroke="${P.face}" stroke-width="16" stroke-linejoin="round"/>
+<!-- Glanz -->
+<path d="M200 430 C 205 370 240 315 270 275" fill="none" stroke="#FFF3CC" stroke-width="22" stroke-linecap="round" opacity=".9"/>
+<!-- lachende Augen -->
+<path d="M235 470 q 28 -34 56 0" fill="none" stroke="${P.face}" stroke-width="15" stroke-linecap="round"/>
+<path d="M329 470 q 28 -34 56 0" fill="none" stroke="${P.face}" stroke-width="15" stroke-linecap="round"/>
+<!-- Bäckchen -->
+<circle cx="225" cy="520" r="20" fill="#E8743B" opacity=".45"/><circle cx="395" cy="520" r="20" fill="#E8743B" opacity=".45"/>
+<!-- Lächeln -->
+<path d="M262 535 q 48 52 96 0" fill="none" stroke="${P.face}" stroke-width="15" stroke-linecap="round"/>
+<!-- Biene (ohne Stachel) -->
+<g transform="translate(250 60) rotate(-14)">
+<ellipse cx="-6" cy="-40" rx="26" ry="36" fill="#fff" stroke="${P.face}" stroke-width="9" transform="rotate(-25 -6 -40)"/>
+<ellipse cx="30" cy="-36" rx="22" ry="30" fill="#fff" stroke="${P.face}" stroke-width="9" transform="rotate(20 30 -36)"/>
+<ellipse cx="0" cy="0" rx="58" ry="42" fill="#F2B33D" stroke="${P.face}" stroke-width="9"/>
+<path d="M-18 -38 v76 M8 -41 v82" stroke="${P.face}" stroke-width="14"/>
+<circle cx="62" cy="-2" r="30" fill="${P.face}"/>
+<circle cx="72" cy="-8" r="7" fill="#fff"/>
+<path d="M68 -30 q 6 -26 24 -32 M78 -26 q 14 -18 32 -16" fill="none" stroke="${P.face}" stroke-width="6" stroke-linecap="round"/>
+</g>
+</svg>`;
+document.getElementById('c').innerHTML = svg + (mode==='icon'?'':`<div class="word">Honigfreude</div><div class="tag"><span class="hex"></span>IMKEREI AUS FRANKEN<span class="hex"></span></div>`);
+</script></body></html>
