@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Nunito", sans-serif; }
+    .bg { position: absolute; inset: 0; }
+    .floor { position: absolute; left: 0; right: 0; top: 840px; bottom: 0; }
+    .cat { position: absolute; left: 300px; top: 300px; overflow: visible; }
+    .title { position: absolute; left: 980px; top: 380px; width: 820px; color: var(--ink); font-size: 104px;
+             font-weight: 900; line-height: 1.05; letter-spacing: -0.01em; }
+    .title .w { display: inline-block; margin-right: 0.22em; }
+    .sub { position: absolute; left: 984px; top: 620px; width: 760px; font-size: 40px; font-weight: 700; color: var(--ink); opacity: 0.75; }
+
+    #schlafen-bg { background: linear-gradient(#1D2B53 0%, #3A3F7A 100%); }
+    #schlafen-floor { background: #2A2F63; }
+    #schlafen-root, #root { --ink: #FFF6E0; }
+    #schlafen-moon { position: absolute; left: 1520px; top: 110px; width: 170px; height: 170px; border-radius: 50%;
+                     background: #FFF1B8; box-shadow: 0 0 90px 20px rgba(255,241,184,0.35); }
+    #schlafen-moon::after { content: ""; position: absolute; left: 52px; top: -14px; width: 160px; height: 160px; border-radius: 50%; background: #253366; }
+    .star { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #FFF6E0; }
+    .z { position: absolute; left: 700px; top: 330px; font-weight: 900; color: #CFE3FF; }
+
+  </style>
+  <div id="root" data-composition-id="schlafen" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id": "schlafen_titel", "type": "string", "label": "Titel", "default": "Gute Nacht, Mimi!"}]'>
+    <div id="schlafen-bg" class="bg"></div>
+    <div id="schlafen-floor" class="floor"></div>
+    <div id="schlafen-moon"></div><div id="schlafen-star0" class="star" style="left:220px;top:140px"></div><div id="schlafen-star1" class="star" style="left:760px;top:90px"></div><div id="schlafen-star2" class="star" style="left:1080px;top:220px"></div><div id="schlafen-star3" class="star" style="left:1320px;top:120px"></div><div id="schlafen-star4" class="star" style="left:600px;top:260px"></div><div id="schlafen-star5" class="star" style="left:1800px;top:300px"></div><div id="schlafen-star6" class="star" style="left:140px;top:420px"></div><div id="schlafen-z1" class="z" data-layout-allow-overlap style="font-size:54px">z</div><div id="schlafen-z2" class="z" data-layout-allow-overlap style="font-size:72px">z</div><div id="schlafen-z3" class="z" data-layout-allow-overlap style="font-size:92px">Z</div>
+    <svg id="schlafen-cat" class="cat" viewBox="0 0 400 430" width="520" height="559">
+      <g id="schlafen-tail"><path d="M285 345 C385 335 395 235 342 196" stroke="#E8913A" stroke-width="26" fill="none" stroke-linecap="round"/>
+        <path d="M285 345 C385 335 395 235 342 196" stroke="#5B3A29" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.35"/></g>
+      <g id="schlafen-body">
+        <ellipse cx="200" cy="325" rx="112" ry="92" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+        <ellipse cx="200" cy="342" rx="62" ry="56" fill="#FFE8CC"/>
+        <path d="M108 300 Q130 296 140 310 M292 300 Q270 296 260 310" stroke="#D9772E" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="158" cy="408" rx="34" ry="17" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+        <ellipse cx="242" cy="408" rx="34" ry="17" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+      </g>
+      <g id="schlafen-head">
+        <path d="M112 150 L128 52 L188 112 Z" fill="#F4A259" stroke="#5B3A29" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M128 132 L136 80 L168 112 Z" fill="#F7B7B7"/>
+        <path d="M288 150 L272 52 L212 112 Z" fill="#F4A259" stroke="#5B3A29" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M272 132 L264 80 L232 112 Z" fill="#F7B7B7"/>
+        <circle cx="200" cy="168" r="96" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+        <path d="M200 76 L200 104 M178 80 L184 104 M222 80 L216 104" stroke="#D9772E" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="200" cy="212" rx="44" ry="32" fill="#FFE8CC"/>
+        <circle cx="140" cy="200" r="14" fill="#F7A1A1" opacity="0.7"/>
+        <circle cx="260" cy="200" r="14" fill="#F7A1A1" opacity="0.7"/>
+        <g id="schlafen-eyes-open">
+          <g id="schlafen-pupils">
+            <ellipse cx="164" cy="160" rx="15" ry="21" fill="#2B1B12"/><circle cx="170" cy="151" r="6" fill="#fff"/>
+            <ellipse cx="236" cy="160" rx="15" ry="21" fill="#2B1B12"/><circle cx="242" cy="151" r="6" fill="#fff"/>
+          </g>
+        </g>
+        <g id="schlafen-eyes-closed" opacity="0">
+          <path d="M148 162 Q164 176 180 162 M220 162 Q236 176 252 162" stroke="#2B1B12" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="schlafen-eyes-happy" opacity="0">
+          <path d="M148 168 Q164 148 180 168 M220 168 Q236 148 252 168" stroke="#2B1B12" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M191 194 L209 194 L200 205 Z" fill="#E86A6A" stroke="#5B3A29" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M200 205 Q191 220 179 211 M200 205 Q209 220 221 211" stroke="#5B3A29" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M150 210 L96 200 M150 220 L98 226 M250 210 L304 200 M250 220 L302 226" stroke="#5B3A29" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <h1 id="schlafen-title" class="title"><span class="w schlafen-w">Gute</span><span class="w schlafen-w">Nacht,</span><span class="w schlafen-w">Mimi!</span></h1>
+    <p id="schlafen-sub" class="sub">Morgen wird wieder gespielt.</p>
+  </div>
+  <script>
+    (function () {
+      const p = "#schlafen";
+      const tl = gsap.timeline({ paused: true });
+      const O = (s) => p + "-" + s;
+      // resting pose at 0 so every seek lands on a known state
+      tl.set([O("head"), O("body"), O("cat")], { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1 }, 0);
+      tl.set(O("head"), { transformOrigin: "50% 85%" }, 0);
+      tl.set(O("body"), { transformOrigin: "50% 100%" }, 0);
+      tl.set(O("cat"), { transformOrigin: "50% 100%" }, 0);
+      tl.set(O("tail"), { svgOrigin: "285 345", rotation: 0 }, 0);
+      // title: per word blur-in
+      tl.fromTo("." + p.slice(1) + "-w", { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 1.0);
+      tl.fromTo(O("sub"), { opacity: 0 }, { opacity: 0.75, duration: 0.3, ease: "power2.out" }, 1.0 + 0.45);
+      // tail sway (character life), offset from the head
+      for (let i = 0; i < 4; i++) {
+        tl.to(O("tail"), { rotation: i % 2 ? -7 : 9, duration: 0.8, ease: "sine.inOut" }, 0.1 + i * 0.8);
+      }
+
+      tl.fromTo("#schlafen-moon", { y: -320 }, { y: 0, duration: 1.4, ease: "expo.out" }, 0);
+      for (let i = 0; i < 7; i++) {
+        tl.fromTo("#schlafen-star" + i, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 0.2 + i * 0.09);
+        tl.to("#schlafen-star" + i, { opacity: 0.35, duration: 0.5, ease: "sine.inOut" }, 1.4 + (i % 3) * 0.35);
+        tl.to("#schlafen-star" + i, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 1.9 + (i % 3) * 0.35);
+      }
+      // sleepy take: yawn-ish squash, eyes close, head sinks
+      tl.to(O("head"), { scaleY: 1.06, duration: 0.3, ease: "power2.out" }, 0.4);
+      tl.set(O("eyes-open"), { opacity: 0 }, 0.85); tl.set(O("eyes-closed"), { opacity: 1 }, 0.85);
+      tl.to(O("head"), { scaleY: 1, rotation: 10, y: 18, duration: 0.9, ease: "power2.inOut" }, 0.85);
+      tl.to(O("body"), { scaleY: 1.03, duration: 1.0, ease: "sine.inOut" }, 1.6);
+      tl.to(O("body"), { scaleY: 1, duration: 1.0, ease: "sine.inOut" }, 2.6);
+      ["z1", "z2", "z3"].forEach((z, i) => {
+        tl.fromTo("#schlafen-" + z, { opacity: 0, x: 0, y: 0 },
+          { opacity: 1, x: 60 + i * 50, y: -90 - i * 70, duration: 0.8, ease: "power2.out" }, 1.0 + i * 0.35);
+      });
+
+      window.__timelines["schlafen"] = tl;
+    })();
+  </script>
+</template>

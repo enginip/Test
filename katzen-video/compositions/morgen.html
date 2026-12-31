@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Nunito", sans-serif; }
+    .bg { position: absolute; inset: 0; }
+    .floor { position: absolute; left: 0; right: 0; top: 840px; bottom: 0; }
+    .cat { position: absolute; left: 300px; top: 300px; overflow: visible; }
+    .title { position: absolute; left: 980px; top: 380px; width: 820px; color: var(--ink); font-size: 104px;
+             font-weight: 900; line-height: 1.05; letter-spacing: -0.01em; }
+    .title .w { display: inline-block; margin-right: 0.22em; }
+    .sub { position: absolute; left: 984px; top: 620px; width: 760px; font-size: 40px; font-weight: 700; color: var(--ink); opacity: 0.75; }
+
+    #morgen-bg { background: linear-gradient(#FFD6A5 0%, #FFF1DC 70%); }
+    #morgen-floor { background: #F2C48D; }
+    #morgen-sun { position: absolute; left: 1480px; top: 120px; width: 220px; height: 220px; border-radius: 50%;
+                  background: #FFB627; box-shadow: 0 0 120px 40px rgba(255,182,39,0.45); }
+
+  </style>
+  <div id="root" data-composition-id="morgen" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id": "morgen_titel", "type": "string", "label": "Titel", "default": "Guten Morgen, Mimi!"}]'>
+    <div id="morgen-bg" class="bg"></div>
+    <div id="morgen-floor" class="floor"></div>
+    <div id="morgen-sun"></div>
+    <svg id="morgen-cat" class="cat" viewBox="0 0 400 430" width="520" height="559">
+      <g id="morgen-tail"><path d="M285 345 C385 335 395 235 342 196" stroke="#E8913A" stroke-width="26" fill="none" stroke-linecap="round"/>
+        <path d="M285 345 C385 335 395 235 342 196" stroke="#5B3A29" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.35"/></g>
+      <g id="morgen-body">
+        <ellipse cx="200" cy="325" rx="112" ry="92" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+        <ellipse cx="200" cy="342" rx="62" ry="56" fill="#FFE8CC"/>
+        <path d="M108 300 Q130 296 140 310 M292 300 Q270 296 260 310" stroke="#D9772E" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="158" cy="408" rx="34" ry="17" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+        <ellipse cx="242" cy="408" rx="34" ry="17" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+      </g>
+      <g id="morgen-head">
+        <path d="M112 150 L128 52 L188 112 Z" fill="#F4A259" stroke="#5B3A29" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M128 132 L136 80 L168 112 Z" fill="#F7B7B7"/>
+        <path d="M288 150 L272 52 L212 112 Z" fill="#F4A259" stroke="#5B3A29" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M272 132 L264 80 L232 112 Z" fill="#F7B7B7"/>
+        <circle cx="200" cy="168" r="96" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+        <path d="M200 76 L200 104 M178 80 L184 104 M222 80 L216 104" stroke="#D9772E" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="200" cy="212" rx="44" ry="32" fill="#FFE8CC"/>
+        <circle cx="140" cy="200" r="14" fill="#F7A1A1" opacity="0.7"/>
+        <circle cx="260" cy="200" r="14" fill="#F7A1A1" opacity="0.7"/>
+        <g id="morgen-eyes-open">
+          <g id="morgen-pupils">
+            <ellipse cx="164" cy="160" rx="15" ry="21" fill="#2B1B12"/><circle cx="170" cy="151" r="6" fill="#fff"/>
+            <ellipse cx="236" cy="160" rx="15" ry="21" fill="#2B1B12"/><circle cx="242" cy="151" r="6" fill="#fff"/>
+          </g>
+        </g>
+        <g id="morgen-eyes-closed" opacity="0">
+          <path d="M148 162 Q164 176 180 162 M220 162 Q236 176 252 162" stroke="#2B1B12" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="morgen-eyes-happy" opacity="0">
+          <path d="M148 168 Q164 148 180 168 M220 168 Q236 148 252 168" stroke="#2B1B12" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M191 194 L209 194 L200 205 Z" fill="#E86A6A" stroke="#5B3A29" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M200 205 Q191 220 179 211 M200 205 Q209 220 221 211" stroke="#5B3A29" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M150 210 L96 200 M150 220 L98 226 M250 210 L304 200 M250 220 L302 226" stroke="#5B3A29" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <h1 id="morgen-title" class="title"><span class="w morgen-w">Guten</span><span class="w morgen-w">Morgen,</span><span class="w morgen-w">Mimi!</span></h1>
+    <p id="morgen-sub" class="sub">Die Sonne kitzelt ihre Nase.</p>
+  </div>
+  <script>
+    (function () {
+      const p = "#morgen";
+      const tl = gsap.timeline({ paused: true });
+      const O = (s) => p + "-" + s;
+      // resting pose at 0 so every seek lands on a known state
+      tl.set([O("head"), O("body"), O("cat")], { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1 }, 0);
+      tl.set(O("head"), { transformOrigin: "50% 85%" }, 0);
+      tl.set(O("body"), { transformOrigin: "50% 100%" }, 0);
+      tl.set(O("cat"), { transformOrigin: "50% 100%" }, 0);
+      tl.set(O("tail"), { svgOrigin: "285 345", rotation: 0 }, 0);
+      // title: per word blur-in
+      tl.fromTo("." + p.slice(1) + "-w", { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.5);
+      tl.fromTo(O("sub"), { opacity: 0 }, { opacity: 0.75, duration: 0.3, ease: "power2.out" }, 0.5 + 0.45);
+      // tail sway (character life), offset from the head
+      for (let i = 0; i < 3; i++) {
+        tl.to(O("tail"), { rotation: i % 2 ? -7 : 9, duration: 0.8, ease: "sine.inOut" }, 0.1 + i * 0.8);
+      }
+
+      tl.set(O("eyes-open"), { opacity: 0 }, 0); tl.set(O("eyes-closed"), { opacity: 1 }, 0);
+      tl.fromTo("#morgen-sun", { y: 420 }, { y: 0, duration: 1.6, ease: "expo.out" }, 0);
+      tl.fromTo(O("head"), { rotation: 9, y: 14 }, { rotation: 9, y: 14, duration: 0.01 }, 0);
+      // wake-up take: anticipation squash, eyes pop, stretch, settle
+      tl.to(O("head"), { scaleY: 0.9, duration: 0.2, ease: "power2.in" }, 0.45);
+      tl.set(O("eyes-closed"), { opacity: 0 }, 0.65); tl.set(O("eyes-open"), { opacity: 1 }, 0.65);
+      tl.to(O("head"), { scaleY: 1.06, rotation: -3, y: -16, duration: 0.25, ease: "power3.out" }, 0.65);
+      tl.to(O("body"), { scaleY: 1.1, scaleX: 0.95, duration: 0.3, ease: "power3.out" }, 0.72);
+      tl.to(O("head"), { scaleY: 1, rotation: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.5)" }, 0.95);
+      tl.to(O("body"), { scaleY: 1, scaleX: 1, duration: 0.6, ease: "elastic.out(1, 0.5)" }, 1.05);
+      tl.set(O("eyes-open"), { opacity: 0 }, 2.35); tl.set(O("eyes-closed"), { opacity: 1 }, 2.35);
+      tl.set(O("eyes-open"), { opacity: 1 }, 2.47); tl.set(O("eyes-closed"), { opacity: 0 }, 2.47);
+
+      window.__timelines["morgen"] = tl;
+    })();
+  </script>
+</template>

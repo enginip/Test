@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Nunito", sans-serif; }
+    .bg { position: absolute; inset: 0; }
+    .floor { position: absolute; left: 0; right: 0; top: 840px; bottom: 0; }
+    .cat { position: absolute; left: 300px; top: 300px; overflow: visible; }
+    .title { position: absolute; left: 980px; top: 380px; width: 820px; color: var(--ink); font-size: 104px;
+             font-weight: 900; line-height: 1.05; letter-spacing: -0.01em; }
+    .title .w { display: inline-block; margin-right: 0.22em; }
+    .sub { position: absolute; left: 984px; top: 620px; width: 760px; font-size: 40px; font-weight: 700; color: var(--ink); opacity: 0.75; }
+
+    #fressen-bg { background: #FFF3B0; }
+    #fressen-floor { background: #F3D97A; }
+    #fressen-bowl { position: absolute; left: 700px; top: 760px; width: 300px; height: 140px; }
+    #fressen-fish { position: absolute; left: 775px; top: 690px; width: 150px; height: 80px; }
+
+  </style>
+  <div id="root" data-composition-id="fressen" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id": "fressen_titel", "type": "string", "label": "Titel", "default": "Mmmh, Fisch!"}]'>
+    <div id="fressen-bg" class="bg"></div>
+    <div id="fressen-floor" class="floor"></div>
+    <svg id="fressen-fish" viewBox="0 0 150 80"><ellipse cx="65" cy="40" rx="55" ry="28" fill="#7FB3E0" stroke="#5B3A29" stroke-width="5"/>
+      <path d="M112 40 L146 14 L146 66 Z" fill="#7FB3E0" stroke="#5B3A29" stroke-width="5" stroke-linejoin="round"/><circle cx="35" cy="34" r="6" fill="#2B1B12"/></svg>
+    <svg id="fressen-bowl" viewBox="0 0 300 140"><path d="M10 30 L290 30 Q270 135 150 135 Q30 135 10 30 Z" fill="#4C8BF5" stroke="#5B3A29" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="4" y="18" width="292" height="22" rx="11" fill="#6FA3FF" stroke="#5B3A29" stroke-width="6"/></svg>
+    <svg id="fressen-cat" class="cat" viewBox="0 0 400 430" width="520" height="559">
+      <g id="fressen-tail"><path d="M285 345 C385 335 395 235 342 196" stroke="#E8913A" stroke-width="26" fill="none" stroke-linecap="round"/>
+        <path d="M285 345 C385 335 395 235 342 196" stroke="#5B3A29" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.35"/></g>
+      <g id="fressen-body">
+        <ellipse cx="200" cy="325" rx="112" ry="92" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+        <ellipse cx="200" cy="342" rx="62" ry="56" fill="#FFE8CC"/>
+        <path d="M108 300 Q130 296 140 310 M292 300 Q270 296 260 310" stroke="#D9772E" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="158" cy="408" rx="34" ry="17" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+        <ellipse cx="242" cy="408" rx="34" ry="17" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+      </g>
+      <g id="fressen-head">
+        <path d="M112 150 L128 52 L188 112 Z" fill="#F4A259" stroke="#5B3A29" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M128 132 L136 80 L168 112 Z" fill="#F7B7B7"/>
+        <path d="M288 150 L272 52 L212 112 Z" fill="#F4A259" stroke="#5B3A29" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M272 132 L264 80 L232 112 Z" fill="#F7B7B7"/>
+        <circle cx="200" cy="168" r="96" fill="#F4A259" stroke="#5B3A29" stroke-width="6"/>
+        <path d="M200 76 L200 104 M178 80 L184 104 M222 80 L216 104" stroke="#D9772E" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="200" cy="212" rx="44" ry="32" fill="#FFE8CC"/>
+        <circle cx="140" cy="200" r="14" fill="#F7A1A1" opacity="0.7"/>
+        <circle cx="260" cy="200" r="14" fill="#F7A1A1" opacity="0.7"/>
+        <g id="fressen-eyes-open">
+          <g id="fressen-pupils">
+            <ellipse cx="164" cy="160" rx="15" ry="21" fill="#2B1B12"/><circle cx="170" cy="151" r="6" fill="#fff"/>
+            <ellipse cx="236" cy="160" rx="15" ry="21" fill="#2B1B12"/><circle cx="242" cy="151" r="6" fill="#fff"/>
+          </g>
+        </g>
+        <g id="fressen-eyes-closed" opacity="0">
+          <path d="M148 162 Q164 176 180 162 M220 162 Q236 176 252 162" stroke="#2B1B12" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="fressen-eyes-happy" opacity="0">
+          <path d="M148 168 Q164 148 180 168 M220 168 Q236 148 252 168" stroke="#2B1B12" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M191 194 L209 194 L200 205 Z" fill="#E86A6A" stroke="#5B3A29" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M200 205 Q191 220 179 211 M200 205 Q209 220 221 211" stroke="#5B3A29" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M150 210 L96 200 M150 220 L98 226 M250 210 L304 200 M250 220 L302 226" stroke="#5B3A29" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <h1 id="fressen-title" class="title"><span class="w fressen-w">Mmmh,</span><span class="w fressen-w">Fisch!</span></h1>
+    <p id="fressen-sub" class="sub">Frühstück ist das Wichtigste.</p>
+  </div>
+  <script>
+    (function () {
+      const p = "#fressen";
+      const tl = gsap.timeline({ paused: true });
+      const O = (s) => p + "-" + s;
+      // resting pose at 0 so every seek lands on a known state
+      tl.set([O("head"), O("body"), O("cat")], { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1 }, 0);
+      tl.set(O("head"), { transformOrigin: "50% 85%" }, 0);
+      tl.set(O("body"), { transformOrigin: "50% 100%" }, 0);
+      tl.set(O("cat"), { transformOrigin: "50% 100%" }, 0);
+      tl.set(O("tail"), { svgOrigin: "285 345", rotation: 0 }, 0);
+      // title: per word blur-in
+      tl.fromTo("." + p.slice(1) + "-w", { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.35);
+      tl.fromTo(O("sub"), { opacity: 0 }, { opacity: 0.75, duration: 0.3, ease: "power2.out" }, 0.35 + 0.45);
+      // tail sway (character life), offset from the head
+      for (let i = 0; i < 3; i++) {
+        tl.to(O("tail"), { rotation: i % 2 ? -7 : 9, duration: 0.8, ease: "sine.inOut" }, 0.1 + i * 0.8);
+      }
+
+      tl.fromTo("#fressen-fish", { y: -500, rotation: -30 }, { y: 0, rotation: 0, duration: 0.55, ease: "power3.in" }, 0);
+      tl.fromTo("#fressen-bowl", { scaleY: 1 }, { scaleY: 0.9, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "50% 100%" }, 0.55);
+      tl.set(O("cat"), { x: -60 }, 0);
+      for (let i = 0; i < 3; i++) {
+        const t = 0.9 + i * 0.42;
+        tl.to(O("head"), { rotation: 14, y: 40, duration: 0.18, ease: "power2.in" }, t);
+        tl.to(O("head"), { rotation: 0, y: 0, duration: 0.22, ease: "power2.out" }, t + 0.18);
+        tl.to("#fressen-fish", { scale: 1 - (i + 1) * 0.28, duration: 0.1 }, t + 0.18);
+      }
+      tl.set("#fressen-fish", { opacity: 0 }, 2.15);
+      tl.set(O("eyes-open"), { opacity: 0 }, 2.2); tl.set(O("eyes-happy"), { opacity: 1 }, 2.2);
+      tl.to(O("head"), { rotation: -6, duration: 0.5, ease: "back.out(1.6)" }, 2.2);
+
+      window.__timelines["fressen"] = tl;
+    })();
+  </script>
+</template>
